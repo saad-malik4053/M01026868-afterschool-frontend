@@ -209,6 +209,7 @@ createApp({
           location:   lesson.location,
           price:      lesson.price,
           icon:       lesson.icon,
+          teacherName: lesson.teacherName,
           spaceAtAdd: rawSpace
         });
       }
