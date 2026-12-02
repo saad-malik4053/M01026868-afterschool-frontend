@@ -36,12 +36,6 @@ body {
   opacity: 0.55;
 }
 
-/* ---------- Cart table ---------- */
-.table td,
-.table th {
-  vertical-align: middle;
-}
-
 /* ---------- Checkout card ---------- */
 .card.shadow-sm {
   border: none;
