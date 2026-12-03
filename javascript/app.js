@@ -1,16 +1,9 @@
-/* =============================================================
-   CST3144 — Full Stack Development
-   Front-End Vue.js application for the Afterschool Club
-   ============================================================= */
-
 const { createApp } = Vue;
 
 createApp({
-
-  /* ============================== DATA ============================== */
   data() {
     return {
-      // Core
+      // Core state
       lessons: [],
       cart: [],
       showCart: false,
@@ -18,30 +11,25 @@ createApp({
       sortOrder: 'asc',
       loading: true,
 
-      // Checkout form
+      // Checkout form state
       name: '',
       phone: '',
       orderMessage: '',
       orderSuccess: false,
 
-      // Search (challenge)
+      // Search and filtering state
       searchTerm: '',
-
-      // Teachers (challenge)
       teachers: [],
       selectedTeacherId: '',
 
-      // Enrolment (challenge)
+      // Enrolment tracking state
       enrolment: {},
       showEnrolment: {}
     };
   },
 
-  /* ============================ COMPUTED ============================ */
   computed: {
-
-    /* Apply in-cart reductions to DB state without mutating this.lessons.
-       Displayed space = DB space − number of that lesson currently in cart. */
+    // Calculates remaining spaces by subtracting cart quantities from the database values.
     displayLessons() {
       const cartCounts = {};
       this.cart.forEach(item => {
@@ -54,7 +42,7 @@ createApp({
       }));
     },
 
-    /* Sort displayLessons by chosen attribute, asc/desc */
+    // Sorts the displayed lessons based on the selected attribute and direction.
     sortedLessons() {
       const lessons = [...this.displayLessons];
       const attr = this.sortBy;
@@ -74,21 +62,22 @@ createApp({
       });
     },
 
+    // Calculates the total cost of all items in the cart.
     cartTotal() {
       return this.cart.reduce((sum, item) => sum + item.price, 0);
     },
 
-    /* Name = letters and spaces only */
+    // Validates that the name contains only letters and spaces.
     nameIsValid() {
       return /^[A-Za-z\s]+$/.test(this.name);
     },
 
-    /* Phone = numbers only, minimum 10 digits */
+    // Validates that the phone number contains only digits and is at least 10 characters long.
     phoneIsValid() {
       return /^[0-9]{10,}$/.test(this.phone);
     },
 
-    /* Dynamic phone error — specific message based on what's wrong */
+    // Generates specific validation error messages based on the phone input.
     phoneError() {
       if (!this.phone) return '';
       if (!/^[0-9]+$/.test(this.phone)) {
@@ -100,15 +89,14 @@ createApp({
       return '';
     },
 
+    // Determines if the checkout form is ready for submission.
     isCheckoutValid() {
       return this.nameIsValid && this.phoneIsValid;
     }
   },
 
-  /* ============================= METHODS ============================ */
   methods: {
-
-    /* -------- Core: load all lessons (with local fallback) -------- */
+    // Fetches lessons from the API. Falls back to local data if the server is unreachable.
     loadLessons() {
       this.loading = true;
       getLessons()
@@ -117,13 +105,13 @@ createApp({
           this.loading = false;
         })
         .catch(err => {
-          console.warn('Back-end unavailable — using local data.', err);
+          console.warn('Back-end unavailable. Loading local fallback data.', err);
           this.lessons = LOCAL_LESSONS.map(l => ({ ...l }));
           this.loading = false;
         });
     },
 
-    /* ------------------- CHALLENGE: Search ------------------- */
+    // Executes a search via the API, or filters local data if the API fails.
     performSearch() {
       const term = this.searchTerm.trim();
       if (!term) { this.clearSearch(); return; }
@@ -137,7 +125,7 @@ createApp({
           this.loading = false;
         })
         .catch(err => {
-          console.warn('Back-end search unavailable — filtering locally.', err);
+          console.warn('Back-end search unavailable. Filtering local data.', err);
           const t = term.toLowerCase();
           this.lessons = LOCAL_LESSONS.filter(l =>
             l.topic.toLowerCase().includes(t) ||
@@ -149,18 +137,20 @@ createApp({
         });
     },
 
+    // Resets the search term and reloads all lessons.
     clearSearch() {
       this.searchTerm = '';
       this.loadLessons();
     },
 
-    /* ------------------- CHALLENGE: Teachers ------------------- */
+    // Fetches the list of teachers for the dropdown filter.
     loadTeachers() {
       getTeachers()
         .then(data => { this.teachers = data; })
-        .catch(err => console.warn('Could not load teachers.', err));
+        .catch(err => console.warn('Failed to load teachers list.', err));
     },
 
+    // Reloads lessons when the selected teacher changes.
     onTeacherChange() {
       if (!this.selectedTeacherId) {
         this.loadLessons();
@@ -175,13 +165,13 @@ createApp({
           this.loading = false;
         })
         .catch(err => {
-          console.error('Teacher filter failed.', err);
+          console.error('Failed to filter lessons by teacher.', err);
           this.lessons = [];
           this.loading = false;
         });
     },
 
-    /* ------------------- CHALLENGE: Enrolment ------------------- */
+    // Toggles the visibility of the enrolment count and fetches it if not already loaded.
     toggleEnrolment(lessonId) {
       if (this.showEnrolment[lessonId]) {
         this.showEnrolment[lessonId] = false;
@@ -191,12 +181,15 @@ createApp({
       getEnrolment(lessonId)
         .then(data => { this.enrolment[lessonId] = data.enrolment; })
         .catch(err => {
-          console.warn(`Enrolment fetch failed for ${lessonId}.`, err);
+          console.warn(`Failed to fetch enrolment data for lesson ${lessonId}.`, err);
           this.enrolment[lessonId] = 'N/A';
         });
     },
 
-    /* --------------------- Core: cart operations --------------------- */
+    /**
+     * Adds a selected lesson to the cart.
+     * @param {Object} lesson - The lesson object to add.
+     */
     addToCart(lesson) {
       this.orderMessage = '';
       if (lesson.space > 0) {
@@ -215,15 +208,19 @@ createApp({
       }
     },
 
+    // Removes an item from the cart based on its index.
     removeFromCart(index) {
       this.cart.splice(index, 1);
     },
 
+    // Toggles between the lesson view and the cart view.
     toggleCart() {
       this.showCart = !this.showCart;
     },
 
-    /* ------------------------- Core: checkout ------------------------- */
+    /**
+     * Processes the checkout, saves the order, and updates the available lesson spaces.
+     */
     checkout() {
       // Group cart items by lessonId and count quantities
       const lessonMap = {};
@@ -245,7 +242,7 @@ createApp({
         lessons
       };
 
-      // Snapshot spaceAtAdd per lesson before clearing cart
+      // Store original space values before clearing the cart
       const spaceSnapshots = {};
       this.cart.forEach(item => {
         if (!(item.originalId in spaceSnapshots)) {
@@ -265,7 +262,7 @@ createApp({
           this.orderSuccess = true;
           this.orderMessage = `Order submitted successfully! Thank you, ${this.name}.`;
 
-          // Reset state
+          // Reset UI state
           this.cart              = [];
           this.name              = '';
           this.phone             = '';
@@ -273,18 +270,17 @@ createApp({
           this.selectedTeacherId = '';
           this.searchTerm        = '';
 
-          // Refetch so display reflects updated DB space values
+          // Refetch lessons to display updated spaces
           this.loadLessons();
         })
         .catch(err => {
-          console.error('Checkout failed:', err);
+          console.error('Checkout process failed.', err);
           this.orderSuccess = false;
           this.orderMessage = 'There was a problem submitting your order. Please try again.';
         });
     }
   },
 
-  /* ============================ LIFECYCLE ============================ */
   mounted() {
     this.loadLessons();
     this.loadTeachers();

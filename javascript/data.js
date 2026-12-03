@@ -1,8 +1,7 @@
-/* =============================================================
-   Local lesson data — used as a development fallback when the
-   back-end server is not reachable. When the Express server
-   is deployed, the app will fetch lessons from the API instead.
-   ============================================================= */
+/* 
+ * Fallback lesson dataset. 
+ * Used to populate the UI if the backend API is unreachable.
+ */
 
 const LOCAL_LESSONS = [
   { id: 1,  topic: 'Mathematics',         location: 'Hendon',        price: 100, space: 5, icon: 'fas fa-calculator',  teacherName: 'Mark Jones' },

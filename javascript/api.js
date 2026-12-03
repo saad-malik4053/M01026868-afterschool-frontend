@@ -1,13 +1,11 @@
-/* =============================================================
-   API module — all communication with the Express back-end
-   uses fetch() with promises
-   ============================================================= */
+// API module for communicating with the Express backend using fetch and Promises.
 
 const API_BASE_URL = 'https://m01026868-afterschool.onrender.com';
 
-/* ----------------------------------------------------------
-   GET /lessons — retrieve all lessons
-   ---------------------------------------------------------- */
+/**
+ * Retrieves all available lessons.
+ * @returns {Promise<Array>} Array of lesson objects.
+ */
 function getLessons() {
   return fetch(`${API_BASE_URL}/lessons`)
     .then(response => {
@@ -18,9 +16,11 @@ function getLessons() {
     });
 }
 
-/* ----------------------------------------------------------
-   POST /orders — save a new order
-   ---------------------------------------------------------- */
+/**
+ * Submits a new order to the backend.
+ * @param {Object} order - The order payload containing user details and cart items.
+ * @returns {Promise<Object>} The created order response.
+ */
 function saveOrder(order) {
   return fetch(`${API_BASE_URL}/orders`, {
     method: 'POST',
@@ -35,9 +35,12 @@ function saveOrder(order) {
     });
 }
 
-/* ----------------------------------------------------------
-   PUT /lessons/:id — update a lesson (used to update spaces)
-   ---------------------------------------------------------- */
+/**
+ * Updates the available spaces for a specific lesson.
+ * @param {string} id - The MongoDB ID of the lesson.
+ * @param {number} newSpace - The new number of available spaces.
+ * @returns {Promise<Object>} The updated lesson object.
+ */
 function updateLessonSpace(id, newSpace) {
   return fetch(`${API_BASE_URL}/lessons/${id}`, {
     method: 'PUT',
@@ -52,9 +55,11 @@ function updateLessonSpace(id, newSpace) {
     });
 }
 
-/* ----------------------------------------------------------
-   CHALLENGE — Search: GET /lessons/search?q=...
-   ---------------------------------------------------------- */
+/**
+ * Searches for lessons across all attributes.
+ * @param {string} term - The search query.
+ * @returns {Promise<Array>} Array of matching lesson objects.
+ */
 function searchLessons(term) {
   return fetch(`${API_BASE_URL}/lessons/search?q=${encodeURIComponent(term)}`)
     .then(response => {
@@ -63,9 +68,10 @@ function searchLessons(term) {
     });
 }
 
-/* ----------------------------------------------------------
-   CHALLENGE — Teachers: GET /teachers
-   ---------------------------------------------------------- */
+/**
+ * Retrieves the list of all teachers.
+ * @returns {Promise<Array>} Array of teacher objects.
+ */
 function getTeachers() {
   return fetch(`${API_BASE_URL}/teachers`)
     .then(response => {
@@ -74,9 +80,11 @@ function getTeachers() {
     });
 }
 
-/* ----------------------------------------------------------
-   CHALLENGE — Teachers: GET /teachers/:id/lessons
-   ---------------------------------------------------------- */
+/**
+ * Retrieves lessons taught by a specific teacher.
+ * @param {string} teacherId - The MongoDB ID of the teacher.
+ * @returns {Promise<Array>} Array of lesson objects.
+ */
 function getTeacherLessons(teacherId) {
   return fetch(`${API_BASE_URL}/teachers/${teacherId}/lessons`)
     .then(response => {
@@ -85,9 +93,11 @@ function getTeacherLessons(teacherId) {
     });
 }
 
-/* ----------------------------------------------------------
-   CHALLENGE — Enrolment: GET /enrolment/:lessonId
-   ---------------------------------------------------------- */
+/**
+ * Retrieves the enrolment count for a specific lesson.
+ * @param {string} lessonId - The MongoDB ID of the lesson.
+ * @returns {Promise<Object>} Object containing the lesson ID and enrolment total.
+ */
 function getEnrolment(lessonId) {
   return fetch(`${API_BASE_URL}/enrolment/${lessonId}`)
     .then(response => {

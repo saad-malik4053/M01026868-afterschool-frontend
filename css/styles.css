@@ -16,16 +16,19 @@ body {
   border-radius: 12px;
 }
 
+/* Subtle lift effect on hover */
 .lesson-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
 }
 
+/* Card title formatting */
 .lesson-card .card-title {
   font-weight: 600;
   color: #1d3557;
 }
 
+/* Primary color for lesson icons */
 .lesson-card .fa-3x {
   color: #0d6efd;
 }
@@ -37,12 +40,14 @@ body {
 }
 
 /* ---------- Checkout card ---------- */
+/* Overrides Bootstrap's default border for a cleaner look */
 .card.shadow-sm {
   border: none;
   border-radius: 12px;
 }
 
 /* ---------- Responsive tweaks ---------- */
+/* Scales down the lesson icons on smaller screens */
 @media (max-width: 576px) {
   .lesson-card .fa-3x {
     font-size: 2rem;

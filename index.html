@@ -23,14 +23,14 @@
 
 <div id="app">
 
-  <!-- ============================ HEADER ============================ -->
+  <!-- Header -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#" @click.prevent="showCart = false">
         <i class="fas fa-graduation-cap me-2"></i>Afterschool Club
       </a>
 
-      <!-- Cart button: disabled only on lessons page when cart is empty -->
+      <!-- Cart toggle button, disabled when empty on the lessons page -->
       <button
         class="btn btn-light position-relative"
         :disabled="!showCart && cart.length === 0"
@@ -50,10 +50,10 @@
 
   <div class="container my-4">
 
-    <!-- ======================== LESSONS VIEW ======================== -->
+    <!-- Lessons View -->
     <div v-if="!showCart">
 
-      <!-- Order confirmation banner (shown after successful checkout) -->
+      <!-- Order success notification -->
       <div
         v-if="orderMessage && orderSuccess"
         class="alert alert-success alert-dismissible fade show"
@@ -73,7 +73,7 @@
 
       <div class="row g-3 mb-4 align-items-end">
 
-        <!-- Search (challenge) -->
+        <!-- Search input -->
         <div class="col-md-3">
           <label class="form-label fw-semibold">Search</label>
           <form @submit.prevent="performSearch">
@@ -99,7 +99,7 @@
           </form>
         </div>
 
-        <!-- Teacher filter (challenge) -->
+        <!-- Teacher filter dropdown -->
         <div class="col-md-3">
           <label class="form-label fw-semibold">Teacher</label>
           <select
@@ -118,7 +118,7 @@
           </select>
         </div>
 
-        <!-- Sort by -->
+        <!-- Sort attribute selection -->
         <div class="col-md-3">
           <label class="form-label fw-semibold">Sort by</label>
           <select class="form-select" v-model="sortBy">
@@ -129,7 +129,7 @@
           </select>
         </div>
 
-        <!-- Sort order -->
+        <!-- Sort direction selection -->
         <div class="col-md-3">
           <label class="form-label fw-semibold">Order</label>
           <select class="form-select" v-model="sortOrder">
@@ -139,13 +139,13 @@
         </div>
       </div>
 
-      <!-- Loading / empty state -->
+      <!-- Loading and empty state messages -->
       <div v-if="loading" class="alert alert-info">Loading lessons…</div>
       <div v-else-if="sortedLessons.length === 0" class="alert alert-warning">
         No lessons match your search.
       </div>
 
-      <!-- Lesson cards -->
+      <!-- Lesson cards grid -->
       <div class="row">
         <div
           class="col-md-4 mb-4"
@@ -155,7 +155,6 @@
           <div class="card h-100 shadow-sm lesson-card">
             <div class="card-body text-center">
 
-              <!-- Font Awesome icon -->
               <i :class="lesson.icon" class="fa-3x text-primary mb-3"></i>
 
               <h5 class="card-title">{{ lesson.topic }}</h5>
@@ -180,7 +179,7 @@
 
             <div class="card-footer bg-white border-0 pb-3">
 
-              <!-- Add to Cart -->
+              <!-- Add to cart button -->
               <button
                 class="btn btn-primary w-100"
                 :disabled="lesson.space === 0"
@@ -190,7 +189,7 @@
                 {{ lesson.space === 0 ? 'Sold Out' : 'Add to Cart' }}
               </button>
 
-              <!-- Enrolment (challenge) -->
+              <!-- Toggle enrolment visibility -->
               <button
                 class="btn btn-sm btn-outline-info w-100 mt-2"
                 @click="toggleEnrolment(lesson.id)"
@@ -214,7 +213,7 @@
       </div>
     </div>
 
-    <!-- ========================= CART VIEW ========================= -->
+    <!-- Cart View -->
     <div v-else>
 
       <h1 class="mb-4">Shopping Cart</h1>
@@ -225,7 +224,7 @@
 
       <div v-else>
 
-        <!-- Cart items as cards (matches lesson cards on home page) -->
+        <!-- Cart items grid -->
         <div class="row">
           <div
             class="col-md-4 mb-4"
@@ -267,7 +266,7 @@
 
         <h4 class="text-end mb-4">Total: £{{ cartTotal }}</h4>
 
-        <!-- Checkout -->
+        <!-- Checkout form -->
         <div class="card shadow-sm">
           <div class="card-body">
             <h5 class="card-title mb-3">Checkout</h5>
@@ -306,7 +305,7 @@
               </div>
             </div>
 
-            <!-- Checkout button: always visible, enabled only when valid -->
+            <!-- Checkout submit button, enabled when inputs are valid -->
             <button
               class="btn btn-success mt-3"
               :disabled="!isCheckoutValid"
@@ -315,7 +314,7 @@
               <i class="fas fa-check me-2"></i>Checkout
             </button>
 
-            <!-- Confirmation message -->
+            <!-- Order status message -->
             <div
               v-if="orderMessage"
               :class="['alert', orderSuccess ? 'alert-success' : 'alert-danger', 'mt-3']"
@@ -329,10 +328,10 @@
   </div>
 </div>
 
-<!-- Vue.js 3 via CDN -->
+<!-- Vue 3 CDN -->
 <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
-<!-- Our modules -->
+<!-- Application scripts -->
 <script src="javascript/data.js"></script>
 <script src="javascript/api.js"></script>
 <script src="javascript/app.js"></script>
