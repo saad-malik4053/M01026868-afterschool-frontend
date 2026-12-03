@@ -78,9 +78,9 @@ createApp({
       return this.cart.reduce((sum, item) => sum + item.price, 0);
     },
 
-    /* Name = letters only */
+    /* Name = letters and spaces only */
     nameIsValid() {
-      return /^[A-Za-z]+$/.test(this.name);
+      return /^[A-Za-z\s]+$/.test(this.name);
     },
 
     /* Phone = numbers only, minimum 10 digits */
