@@ -271,48 +271,50 @@
           <div class="card-body">
             <h5 class="card-title mb-3">Checkout</h5>
 
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label fw-semibold">Name</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  placeholder="Letters only"
-                  v-model.trim="name"
-                >
-                <small
-                  v-if="name && !nameIsValid"
-                  class="text-danger"
-                >
-                  Name must contain letters only.
-                </small>
+            <form @submit.prevent="checkout">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Letters only"
+                    v-model.trim="name"
+                  >
+                  <small
+                    v-if="name && !nameIsValid"
+                    class="text-danger"
+                  >
+                    Name must contain letters only.
+                  </small>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Phone Number</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Numbers only, at least 10 digits"
+                    v-model.trim="phone"
+                  >
+                  <small
+                    v-if="phoneError"
+                    class="text-danger"
+                  >
+                    {{ phoneError }}
+                  </small>
+                </div>
               </div>
 
-              <div class="col-md-6">
-                <label class="form-label fw-semibold">Phone</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  placeholder="Numbers only, at least 10 digits"
-                  v-model.trim="phone"
-                >
-                <small
-                  v-if="phoneError"
-                  class="text-danger"
-                >
-                  {{ phoneError }}
-                </small>
-              </div>
-            </div>
-
-            <!-- Checkout submit button, enabled when inputs are valid -->
-            <button
-              class="btn btn-success mt-3"
-              :disabled="!isCheckoutValid"
-              @click="checkout"
-            >
-              <i class="fas fa-check me-2"></i>Checkout
-            </button>
+              <!-- Checkout submit button, enabled when inputs are valid -->
+              <button
+                type="submit"
+                class="btn btn-success mt-3"
+                :disabled="!isCheckoutValid"
+              >
+                <i class="fas fa-check me-2"></i>Checkout
+              </button>
+            </form>
 
             <!-- Order status message -->
             <div
