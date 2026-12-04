@@ -278,7 +278,7 @@
                   type="text"
                   class="form-control"
                   placeholder="Letters only"
-                  v-model="name"
+                  v-model.trim="name"
                 >
                 <small
                   v-if="name && !nameIsValid"
@@ -294,7 +294,7 @@
                   type="text"
                   class="form-control"
                   placeholder="Numbers only, at least 10 digits"
-                  v-model="phone"
+                  v-model.trim="phone"
                 >
                 <small
                   v-if="phoneError"
